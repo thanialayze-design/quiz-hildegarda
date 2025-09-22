@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Santa Hildegarda</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f5ff;
+      padding: 20px;
+      text-align: center;
+    }
+    .quiz-container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #4B0082;
+    }
+    .question {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #006400;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #4B0082;
+      border-radius: 10px;
+      background: #f0e6ff;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .options button:hover {
+      background: #d8c6ff;
+    }
+    .options button.correct {
+      background: #b6f2bb;
+      border-color: #2e8b57;
+    }
+    .options button.wrong {
+      background: #f5a3a3;
+      border-color: #a52a2a;
+    }
+    #next-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #4B0082;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Quiz Santa Hildegarda ✨</h1>
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <button id="next-btn">Próxima</button>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Onde nasceu Santa Hildegarda?",
+        options: ["Brasil", "Alemanha", "Itália"],
+        answer: 1
+      },
+      {
+        question: "O que Hildegarda via desde pequena?",
+        options: ["Estrelas cadentes", "Visões de Deus", "Brinquedos mágicos"],
+        answer: 1
+      },
+      {
+        question: "Com quantos anos ela foi viver em um lugar de oração?",
+        options: ["7 anos", "15 anos", "20 anos"],
+        answer: 0
+      },
+      {
+        question: "O que ela escreveu com a ajuda de um monge?",
+        options: ["Um livro chamado Scivias", "Uma cartinha para os pais", "Um conto de fadas"],
+        answer: 0
+      },
+      {
+        question: "Além de livros, o que mais Hildegarda fez?",
+        options: ["Pinturas", "Mais de 70 músicas", "Jogos de tabuleiro"],
+        answer: 1
+      },
+      {
+        question: "Quantos anos Santa Hildegarda viveu?",
+        options: ["81 anos", "50 anos", "30 anos"],
+        answer: 0
+      },
+      {
+        question: "Quem a declarou Doutora da Igreja em 2012?",
+        options: ["Papa Francisco", "Papa Bento XVI", "Papa João Paulo II"],
+        answer: 1
+      }
+    ];
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+
+    let currentQuestion = 0;
+
+    function loadQuestion() {
+      let q = quizData[currentQuestion];
+      questionEl.innerText = q.question;
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const button = document.createElement("button");
+        button.innerText = opt;
+        button.addEventListener("click", () => checkAnswer(button, i));
+        optionsEl.appendChild(button);
+      });
+    }
+
+    function checkAnswer(button, i) {
+      const correct = quizData[currentQuestion].answer;
+      const buttons = optionsEl.querySelectorAll("button");
+      buttons.forEach(btn => btn.disabled = true);
+      if (i === correct) {
+        button.classList.add("correct");
+      } else {
+        button.classList.add("wrong");
+        buttons[correct].classList.add("correct");
+      }
+      nextBtn.style.display = "block";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+        nextBtn.style.display = "none";
+      } else {
+        questionEl.innerText = "Parabéns! Você completou o quiz 🎉";
+        optionsEl.innerHTML = "";
+        nextBtn.style.display = "none";
+      }
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
